@@ -4,7 +4,7 @@
 **Fecha de auditoría:** 28 de octubre de 2026  
 **Commit evaluado:** `f6e5c82` (Rama `main`)  
 **Entorno de ejecución:** Node.js v24.21.0 · Chromium 134 / Microsoft Edge Chromium · Windows 11 & GitHub Actions CI (Ubuntu 24.04 LTS)  
-**URL de despliegue canónico:** [https://christiandariva17.github.io/Perfil_Estudiantil.github.io/](https://christiandariva17.github.io/Perfil_Estudiantil.github.io/)  
+**URL de despliegue canónico:** [https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/](https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/)  
 
 ---
 
@@ -45,7 +45,7 @@ El sitio web opera sobre arquitectura estática pura (HTML5 semántico, Vanilla 
   * `lang="es"` presente en todas las páginas.
   * Títulos `<title>` únicos y no vacíos.
   * Meta descripciones optimizadas y diferenciadas.
-  * Etiquetas canónicas absolutas `https://christiandariva17.github.io/Perfil_Estudiantil.github.io/...` en el 100 % de páginas.
+  * Etiquetas canónicas absolutas `https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/...` en el 100 % de páginas.
   * Exactamente un `<h1>` semántico por documento.
   * Textos alternativos descriptivos (`alt`) en todas las etiquetas `<img>`.
   * Validación de esquemas estructurados `JSON-LD` (Person, WebSite, Article).

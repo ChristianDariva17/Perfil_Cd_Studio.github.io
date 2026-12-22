@@ -2,7 +2,7 @@
   "name": "cd-studio-portfolio",
   "version": "1.0.0",
   "description": "Portafolio de CD STUDIO — Ingeniería y desarrollo de software",
-  "homepage": "https://christiandariva17.github.io/Perfil_Estudiantil.github.io/",
+  "homepage": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/",
   "private": true,
   "engines": {
     "node": ">=20.19.0"

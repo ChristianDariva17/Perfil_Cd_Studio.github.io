@@ -3,15 +3,15 @@
 > **Software con precisión y visión.**  
 > Portafolio de ingeniería de software, arquitectura de sistemas y aplicaciones digitales creado por Christian Dariva en Pucallpa, Perú.
 
-[![Quality CI](https://github.com/ChristianDariva17/Perfil_Estudiantil.github.io/actions/workflows/quality.yml/badge.svg)](https://github.com/ChristianDariva17/Perfil_Estudiantil.github.io/actions/workflows/quality.yml)
-[![Web](https://img.shields.io/badge/Web-christiandariva17.github.io-1d4ed8?style=flat&logo=github)](https://christiandariva17.github.io/Perfil_Estudiantil.github.io/)
-[![Brand](https://img.shields.io/badge/Brand-CD%20STUDIO%20B.3-0f172a?style=flat)](https://christiandariva17.github.io/Perfil_Estudiantil.github.io/)
+[![Quality CI](https://github.com/ChristianDariva17/Perfil_Cd_Studio.github.io/actions/workflows/quality.yml/badge.svg)](https://github.com/ChristianDariva17/Perfil_Cd_Studio.github.io/actions/workflows/quality.yml)
+[![Web](https://img.shields.io/badge/Web-christiandariva17.github.io-1d4ed8?style=flat&logo=github)](https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/)
+[![Brand](https://img.shields.io/badge/Brand-CD%20STUDIO%20B.3-0f172a?style=flat)](https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/)
 
 ---
 
 ## 🌐 Despliegue en Producción
 
-- **Sitio Web Oficial:** [https://christiandariva17.github.io/Perfil_Estudiantil.github.io/](https://christiandariva17.github.io/Perfil_Estudiantil.github.io/)
+- **Sitio Web Oficial:** [https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/](https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/)
 - **Contacto Profesional:** [cristiandariva8@gmail.com](mailto:cristiandariva8@gmail.com) · [LinkedIn](https://www.linkedin.com/in/christiandarivasoria/)
 
 ---

@@ -11,7 +11,7 @@ const pages = [
   "proyectos/pulso.html",
 ];
 const siteUrl =
-  "https://christiandariva17.github.io/Perfil_Estudiantil.github.io/";
+  "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/";
 const failures = [];
 
 function fail(file, message) {
