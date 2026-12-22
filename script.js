@@ -101,7 +101,9 @@ function toggleAudio() {
   const audioBtn = document.querySelector("#dock-audio-btn");
   const audioLabel = document.querySelector("#dock-audio-label");
   if (audioBtn) audioBtn.setAttribute("aria-pressed", String(isAudioEnabled));
-  if (audioLabel) audioLabel.textContent = isAudioEnabled ? "🔊 ON" : "🔇 OFF";
+  if (audioLabel) audioLabel.textContent = isAudioEnabled
+      ? "Silenciar sonido"
+      : "Activar sonido";
   if (isAudioEnabled) {
     playHaptic(1046, "triangle", 0.08, 0.06);
   }
@@ -139,402 +141,6 @@ try {
 }
 
 /* ==========================================================================
-   3. Spotlight Engine (Cursor-Reactive Lighting Shader)
-   ========================================================================== */
-function initSpotlight() {
-  if (isReducedMotion || isTouchDevice) return;
-
-  const spotlightCards = document.querySelectorAll(".spotlight-card");
-  if (!spotlightCards.length) return;
-
-  let rafId = null;
-
-  function updateCard(card, e) {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty("--mouse-x", `${x}px`);
-    card.style.setProperty("--mouse-y", `${y}px`);
-  }
-
-  spotlightCards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => updateCard(card, e));
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.removeProperty("--mouse-x");
-      card.style.removeProperty("--mouse-y");
-    });
-  });
-}
-initSpotlight();
-
-/* ==========================================================================
-   4. Hero HUD Magnetic 3D Tilt
-   ========================================================================== */
-function initHeroHUD() {
-  if (isReducedMotion || isTouchDevice) return;
-
-  const heroArt = document.querySelector(".hero-art");
-  const hudCore = document.querySelector(".hud-core, .art-core");
-  if (!heroArt || !hudCore) return;
-
-  let ticking = false;
-
-  heroArt.addEventListener("mousemove", (e) => {
-    if (ticking) return;
-    ticking = true;
-
-    requestAnimationFrame(() => {
-      const rect = heroArt.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-      const tiltX = (y * -16).toFixed(2);
-      const tiltY = (x * 16).toFixed(2);
-
-      hudCore.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(12px)`;
-      ticking = false;
-    });
-  });
-
-  heroArt.addEventListener("mouseleave", () => {
-    hudCore.style.transform =
-      "perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-  });
-}
-initHeroHUD();
-
-/* ==========================================================================
-   5. Castillo Yarinacocha Live Telemetry Simulator
-   ========================================================================== */
-const telemetryEvents = [
-  {
-    tag: "AUTH",
-    text: "Front Desk · Check-in Habitación #204 validado",
-    color: "#38bdf8",
-  },
-  {
-    tag: "SYNC",
-    text: "WebSockets · Transmisión activa en 4 terminales",
-    color: "#93c5fd",
-  },
-  {
-    tag: "KDS",
-    text: "Cocina Central · Comanda #118 despachada",
-    color: "#4ade80",
-  },
-  {
-    tag: "GATE",
-    text: "Acceso Piscinas · QR validado (Torniquete ZKTeco)",
-    color: "#a78bfa",
-  },
-  {
-    tag: "CACHE",
-    text: "Redis TLS · Estado de habitaciones sincronizado (8ms)",
-    color: "#38bdf8",
-  },
-  {
-    tag: "POS",
-    text: "Caja Principal · Arqueo y corte Z registrado",
-    color: "#facc15",
-  },
-  {
-    tag: "SYS",
-    text: "Cluster Node.js · Uptime 99.98% · Salud óptima",
-    color: "#4ade80",
-  },
-];
-
-let telemetryIndex = 0;
-let isTelemetryPaused = isReducedMotion;
-
-function getTimestamp() {
-  return new Date().toTimeString().split(" ")[0];
-}
-
-function injectTelemetryRow(tag, text, color = "#38bdf8") {
-  const logContainer = document.querySelector(".telemetry-logs");
-  if (!logContainer) return;
-
-  const row = document.createElement("div");
-  row.className = "telemetry-row";
-  row.innerHTML = `<span class="log-time">[${getTimestamp()}]</span> <span class="log-tag" style="color: ${color}">${tag}</span> <span class="log-msg">${text}</span>`;
-
-  logContainer.appendChild(row);
-
-  while (logContainer.children.length > 5) {
-    logContainer.removeChild(logContainer.firstChild);
-  }
-
-  logContainer.scrollTop = logContainer.scrollHeight;
-}
-
-function initTelemetrySimulator() {
-  const logContainer = document.querySelector(".telemetry-logs");
-  const toggleBtn = document.querySelector(".telemetry-toggle");
-  if (!logContainer) return;
-
-  function cycleLog() {
-    if (isTelemetryPaused) return;
-    const ev = telemetryEvents[telemetryIndex % telemetryEvents.length];
-    telemetryIndex++;
-    injectTelemetryRow(ev.tag, ev.text, ev.color);
-  }
-
-  // Populate first lines
-  for (let i = 0; i < 3; i++) {
-    cycleLog();
-  }
-
-  if (!isReducedMotion) {
-    setInterval(cycleLog, 3800);
-  }
-
-  toggleBtn?.addEventListener("click", () => {
-    isTelemetryPaused = !isTelemetryPaused;
-    toggleBtn.setAttribute("aria-pressed", String(isTelemetryPaused));
-    toggleBtn.textContent = isTelemetryPaused ? "Reanudar" : "Pausar";
-    toggleBtn.classList.toggle("is-paused", isTelemetryPaused);
-    playHaptic(650, "sine", 0.03);
-  });
-}
-initTelemetrySimulator();
-
-/* ==========================================================================
-   6. Castillo Yarinacocha Architecture Packet Flow
-   ========================================================================== */
-function initArchitectureTopology() {
-  const simBtn = document.querySelector("#simulate-packet-btn");
-  if (!simBtn) return;
-
-  const nodes = [
-    {
-      el: document.querySelector('.topo-node[data-node="front"]'),
-      arrow: document.querySelector("#arrow-1"),
-    },
-    {
-      el: document.querySelector('.topo-node[data-node="node"]'),
-      arrow: document.querySelector("#arrow-2"),
-    },
-    {
-      el: document.querySelector('.topo-node[data-node="redis"]'),
-      arrow: document.querySelector("#arrow-3"),
-    },
-    { el: document.querySelector('.topo-node[data-node="db"]'), arrow: null },
-  ];
-
-  let isRunning = false;
-
-  simBtn.addEventListener("click", () => {
-    if (isRunning) return;
-    isRunning = true;
-    simBtn.disabled = true;
-    simBtn.style.opacity = "0.6";
-    playHaptic(880, "sine", 0.04);
-
-    let step = 0;
-
-    function stepFlow() {
-      // Clear previous active nodes
-      nodes.forEach((n) => {
-        n.el?.classList.remove("active-packet");
-        n.arrow?.classList.remove("flowing");
-      });
-
-      if (step < nodes.length) {
-        nodes[step].el?.classList.add("active-packet");
-        nodes[step].arrow?.classList.add("flowing");
-        playHaptic(600 + step * 180, "triangle", 0.04);
-        step++;
-        setTimeout(stepFlow, 340);
-      } else {
-        // Complete flow
-        injectTelemetryRow(
-          "FLOW",
-          "Pipeline distribuido: Evento sincronizado en 14ms (4 nodos)",
-          "#4ade80",
-        );
-        playHaptic(1200, "sine", 0.08);
-
-        setTimeout(() => {
-          nodes.forEach((n) => {
-            n.el?.classList.remove("active-packet");
-            n.arrow?.classList.remove("flowing");
-          });
-          isRunning = false;
-          simBtn.disabled = false;
-          simBtn.style.opacity = "1";
-        }, 500);
-      }
-    }
-
-    stepFlow();
-  });
-}
-initArchitectureTopology();
-
-/* ==========================================================================
-   7. Live API Sandbox Inspector
-   ========================================================================== */
-const API_ENDPOINTS = {
-  "/api/v1/health": {
-    status: 200,
-    data: {
-      status: "healthy (demo)",
-      entorno: "simulacion-interactiva",
-      uptime_ejemplo: "99.98%",
-      latencia_simulada_ms: 12,
-      redis_cluster: "tls-synchronized (mock)",
-      author: "Christian Dariva",
-    },
-  },
-  "/api/v1/castillo/rooms": {
-    status: 200,
-    data: {
-      hotel: "Castillo Yarinacocha",
-      datos: "ejemplo-ilustrativo",
-      total_rooms: 48,
-      occupied: 36,
-      available: 12,
-      occupancy_rate: "75%",
-      kds_active_tickets: 2,
-      turnstiles_active: 3,
-    },
-  },
-  "/api/v1/services": {
-    status: 200,
-    data: {
-      studio: "CD STUDIO",
-      specialties: [
-        "Sistemas web de gestión (PMS, ERP, KDS)",
-        "APIs e integraciones en tiempo real (WebSockets, Redis)",
-        "Experiencias interactivas 3D/WebGL de alta velocidad",
-      ],
-      lead_engineer: "Christian Dariva",
-      contact: "cristiandariva8@gmail.com",
-    },
-  },
-  "/api/v1/stack": {
-    status: 200,
-    data: {
-      backend: ["Node.js", "TypeScript", "PostgreSQL", "Redis TLS", "Docker"],
-      frontend: [
-        "Vanilla Web Nativo",
-        "WebGL / Three.js",
-        "CSS3 Modern Variables",
-      ],
-      hardware: ["ZKteco Biometric / QR", "Impresoras Térmicas 80mm ESC/POS"],
-    },
-  },
-};
-
-function initApiSandbox() {
-  const select = document.querySelector("#api-endpoint-select");
-  const runBtn = document.querySelector("#api-run-btn");
-  const badgeStatus = document.querySelector("#api-status-badge");
-  const badgeTime = document.querySelector("#api-time-badge");
-  const display = document.querySelector("#api-json-display");
-
-  if (!select || !runBtn || !display) return;
-
-  function renderJson(obj) {
-    const jsonStr = JSON.stringify(obj, null, 2);
-    const highlighted = jsonStr
-      .replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:')
-      .replace(/: "([^"]*)"/g, ': <span class="json-str">"$1"</span>')
-      .replace(/: (\d+)/g, ': <span class="json-num">$1</span>');
-    display.innerHTML = `<code>${highlighted}</code>`;
-  }
-
-  runBtn.addEventListener("click", () => {
-    const endpoint = select.value;
-    const res = API_ENDPOINTS[endpoint] || API_ENDPOINTS["/api/v1/health"];
-    const randomLatency = Math.floor(Math.random() * 14) + 11;
-
-    playHaptic(920, "sine", 0.04);
-    runBtn.style.transform = "scale(0.96)";
-    setTimeout(() => (runBtn.style.transform = ""), 150);
-
-    if (badgeStatus)
-      badgeStatus.textContent = `STATUS: ${res.status} OK (MOCK)`;
-    if (badgeTime)
-      badgeTime.textContent = `LATENCIA SIMULADA: ${randomLatency}ms · EJEMPLO`;
-
-    const cloneData = { ...res.data };
-    if ("latencia_simulada_ms" in cloneData) {
-      cloneData.latencia_simulada_ms = randomLatency;
-    }
-
-    renderJson(cloneData);
-  });
-}
-initApiSandbox();
-
-/* ==========================================================================
-   8. Floating Dynamic Island Dock (Scroll Spy & Auto-Hide)
-   ========================================================================== */
-function initFloatingDock() {
-  const dock = document.querySelector("#floating-dock");
-  if (!dock) return;
-
-  let lastScrollY = window.scrollY;
-  let isTicking = false;
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!isTicking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const diff = currentScrollY - lastScrollY;
-
-          // Auto-hide when scrolling down past 280px
-          if (diff > 14 && currentScrollY > 280) {
-            dock.classList.add("is-hidden");
-          } else if (diff < -8 || currentScrollY <= 150) {
-            dock.classList.remove("is-hidden");
-          }
-
-          lastScrollY = currentScrollY;
-          isTicking = false;
-        });
-        isTicking = true;
-      }
-    },
-    { passive: true },
-  );
-
-  // Active section spy
-  const dockLinks = dock.querySelectorAll(".dock-link");
-  const trackedSections = ["inicio", "proyectos", "servicios", "contacto"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && trackedSections.length) {
-    const dockObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            dockLinks.forEach((link) => {
-              const href = link.getAttribute("href");
-              link.classList.toggle("active", href === `#${id}`);
-            });
-          }
-        });
-      },
-      { threshold: 0.3 },
-    );
-
-    trackedSections.forEach((sec) => dockObserver.observe(sec));
-  }
-}
-initFloatingDock();
-
-/* ==========================================================================
    9. Command Palette Modal (Cmd + K / Ctrl + K)
    ========================================================================== */
 function navigateToSection(hash) {
@@ -563,28 +169,28 @@ const PALETTE_COMMANDS = [
   },
   {
     id: "nav-proyectos",
-    label: "Ir a Proyectos",
+    label: "Ir a Productos",
     meta: "Navegación",
     badge: "NAV",
     action: () => navigateToSection("#proyectos"),
   },
   {
     id: "nav-servicios",
-    label: "Ir a Servicios",
+    label: "Ir a Software a medida",
     meta: "Navegación",
     badge: "NAV",
     action: () => navigateToSection("#servicios"),
   },
   {
     id: "nav-como",
-    label: "Ir a Proceso",
+    label: "Ir a Cómo trabajo",
     meta: "Navegación",
     badge: "NAV",
     action: () => navigateToSection("#como-trabajo"),
   },
   {
     id: "nav-sobre",
-    label: "Ir a Sobre mí",
+    label: "Ir a Quién está detrás",
     meta: "Navegación",
     badge: "NAV",
     action: () => navigateToSection("#sobre-mi"),
@@ -599,44 +205,44 @@ const PALETTE_COMMANDS = [
 
   {
     id: "proj-castillo",
-    label: "Ver Caso 01: Castillo Yarinacocha (PMS)",
+    label: "Hotel Core (Castillo Yarinacocha)",
     meta: "Sistemas",
-    badge: "CASO 01",
+    badge: "PRODUCTO",
     action: () => navigateToProject("castillo-yarinacocha.html"),
   },
   {
     id: "proj-canales",
-    label: "Ver Caso 02: Canales Abiertos (Streaming HLS)",
+    label: "Canales Abiertos",
     meta: "Sistemas",
-    badge: "CASO 02",
+    badge: "PROYECTO",
     action: () => navigateToProject("canales-abiertos.html"),
   },
   {
     id: "proj-pulso",
-    label: "Ver Caso 03: Landing Pulso (UX)",
+    label: "Pulso",
     meta: "Sistemas",
-    badge: "CASO 03",
+    badge: "PRODUCTO",
     action: () => navigateToProject("pulso.html"),
   },
   {
     id: "proj-decide",
-    label: "Ver Caso 04: Ucayali Decide 2026",
+    label: "Ucayali Decide 2026",
     meta: "Sistemas",
-    badge: "CASO 04",
+    badge: "PROYECTO",
     action: () => navigateToProject("ucayali-decide.html"),
   },
   {
     id: "proj-desayunos",
-    label: "Ver Caso 05: SistemaDesayunos (Laravel)",
+    label: "Pedidos e inventario (SistemaDesayunos)",
     meta: "Sistemas",
-    badge: "CASO 05",
+    badge: "PRODUCTO",
     action: () => navigateToProject("sistema-desayunos.html"),
   },
   {
     id: "proj-flores",
     label: "Laboratorio: Flores Amarillas (3D WebGL)",
     meta: "Laboratorio 3D",
-    badge: "LAB 01",
+    badge: "PROYECTO",
     action: () =>
       window.open(
         "https://flores-amarillas-omega-virid.vercel.app/",
@@ -647,28 +253,28 @@ const PALETTE_COMMANDS = [
 
   {
     id: "theme-precision",
-    label: "Tema: Precision (Azul Predeterminado)",
+    label: "Tema: Blanco y esmeralda (predeterminado)",
     meta: "Apariencia",
     badge: "TEMA",
     action: () => applyTheme("precision"),
   },
   {
     id: "theme-emerald",
-    label: "Tema: Emerald (Matrix Verde)",
+    label: "Tema: Menta",
     meta: "Apariencia",
     badge: "TEMA",
     action: () => applyTheme("emerald"),
   },
   {
     id: "theme-solar",
-    label: "Tema: Solar (Ámbar Cálido)",
+    label: "Tema: Sol",
     meta: "Apariencia",
     badge: "TEMA",
     action: () => applyTheme("solar"),
   },
   {
     id: "theme-monolith",
-    label: "Tema: Monolith (Grafito Minimalista)",
+    label: "Tema: Neutro",
     meta: "Apariencia",
     badge: "TEMA",
     action: () => applyTheme("monolith"),
@@ -825,7 +431,7 @@ function renderPaletteResults() {
     const emptyLi = document.createElement("li");
     emptyLi.className = "palette-item";
     emptyLi.style.justifyContent = "center";
-    emptyLi.style.color = "#64748b";
+    emptyLi.style.color = "#a9c4ba";
     emptyLi.textContent = "No se encontraron comandos coincidentes";
     list.appendChild(emptyLi);
     return;
@@ -851,7 +457,7 @@ function renderPaletteResults() {
 
     const meta = document.createElement("span");
     meta.style.fontSize = "11px";
-    meta.style.color = "#64748b";
+    meta.style.color = "#a9c4ba";
     meta.textContent = cmd.meta;
 
     li.appendChild(left);
@@ -1009,7 +615,7 @@ function printCliUserCommand(cmd) {
   div.style.color = "#ffffff";
 
   const prefix = document.createElement("span");
-  prefix.style.color = "#38bdf8";
+  prefix.style.color = "#7fe0b0";
   prefix.textContent = "cd-studio:~ guest$ ";
 
   const cmdSpan = document.createElement("span");
@@ -1059,7 +665,7 @@ function printCliBanner() {
   printCliLine(
     "╔══════════════════════════════════════════════════════════════╗",
     "cli-line",
-    "#38bdf8",
+    "#7fe0b0",
   );
   printCliLine(
     "║  CD STUDIO CLI · INTERFACE DE CONTROL DE SISTEMAS v2.4.0      ║",
@@ -1074,10 +680,10 @@ function printCliBanner() {
   printCliLine(
     "╚══════════════════════════════════════════════════════════════╝",
     "cli-line",
-    "#38bdf8",
+    "#7fe0b0",
   );
   printCliLine(
-    "Escribe <strong style='color:#38bdf8'>help</strong> para ver la lista de comandos disponibles, o <strong style='color:#38bdf8'>gui</strong> para volver al portafolio.",
+    "Escribe <strong style='color:#7fe0b0'>help</strong> para ver la lista de comandos disponibles, o <strong style='color:#7fe0b0'>gui</strong> para volver al sitio.",
     "cli-line",
   );
 }
@@ -1102,7 +708,7 @@ function executeCliCommand(rawCmd) {
       printCliLine(
         "Comandos disponibles en CD STUDIO CLI:",
         "cli-line",
-        "#38bdf8",
+        "#7fe0b0",
       );
       printCliLine(
         "  <strong>projects</strong>               Lista los proyectos desarrollados en producción.",
@@ -1153,7 +759,7 @@ function executeCliCommand(rawCmd) {
     case "projects":
     case "proyectos":
     case "ls":
-      printCliLine("Sistemas de Software & Ingeniería:", "cli-line", "#38bdf8");
+      printCliLine("Sistemas de Software & Ingeniería:", "cli-line", "#7fe0b0");
       printCliLine(
         "  [01] <strong>Castillo Yarinacocha</strong> — PMS, KDS, Redis TLS, WebSockets (Pucallpa, PE)",
         "cli-line",
@@ -1189,7 +795,7 @@ function executeCliCommand(rawCmd) {
       printCliLine(
         "Demostración Operativa · Castillo Yarinacocha (Simulación):",
         "cli-line",
-        "#38bdf8",
+        "#7fe0b0",
       );
       printCliLine(
         "  • Arquitectura: Cluster Node.js + Redis TLS + Postgres (Demostración)",
@@ -1205,7 +811,7 @@ function executeCliCommand(rawCmd) {
         "cli-line",
       );
       printCliLine(
-        "  • Portal público: <a href='https://admin.grupodariva.cloud/' target='_blank' rel='noopener noreferrer' style='color:#38bdf8;text-decoration:underline;'>admin.grupodariva.cloud ↗</a>",
+        "  • Portal público: <a href='https://admin.grupodariva.cloud/' target='_blank' rel='noopener noreferrer' style='color:#7fe0b0;text-decoration:underline;'>admin.grupodariva.cloud ↗</a>",
         "cli-line",
       );
       break;
@@ -1215,7 +821,7 @@ function executeCliCommand(rawCmd) {
       printCliLine(
         "Stack Tecnológico · Christian Dariva:",
         "cli-line",
-        "#38bdf8",
+        "#7fe0b0",
       );
       printCliLine(
         "  • <strong>Backend &amp; Sistemas:</strong> Node.js, TypeScript, PostgreSQL, Redis TLS, Docker, Linux",
@@ -1272,13 +878,13 @@ function executeCliCommand(rawCmd) {
 
     case "contact":
     case "contacto":
-      printCliLine("Canales de Contacto Directo:", "cli-line", "#38bdf8");
+      printCliLine("Canales de Contacto Directo:", "cli-line", "#7fe0b0");
       printCliLine(
         "  • WhatsApp: <a href='https://wa.me/51947648334' target='_blank' rel='noopener noreferrer' style='color:#4ade80;'>+51 947 648 334 ↗</a>",
         "cli-line",
       );
       printCliLine(
-        "  • Email: <a href='mailto:cristiandariva8@gmail.com' style='color:#38bdf8;'>cristiandariva8@gmail.com ↗</a>",
+        "  • Email: <a href='mailto:cristiandariva8@gmail.com' style='color:#7fe0b0;'>cristiandariva8@gmail.com ↗</a>",
         "cli-line",
       );
       printCliLine(
@@ -1509,91 +1115,124 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ==========================================================================
-   12. Scroll Reveal Animations
-   ========================================================================== */
-const revealTargets = document.querySelectorAll(
-  ".section-heading, .project, .bento-card, .service-list article, .process-step, .about-stamp, .about-copy, .contact-inner, .api-sandbox-card",
-);
-
-if ("IntersectionObserver" in window && !isReducedMotion) {
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  revealTargets.forEach((target) => {
-    target.classList.add("reveal");
-    observer.observe(target);
-  });
-} else {
-  revealTargets.forEach((target) => target.classList.add("is-visible"));
+/* --- Open a collapsed answer when its link is followed --- */
+function openLinkedAnswer() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
 }
+window.addEventListener("hashchange", openLinkedAnswer);
+openLinkedAnswer();
 
 /* ==========================================================================
-   14. Kinetic Text Scramble / Decrypt Engine (Linear / 21st.dev Style)
+   Video Previews
+   The video is only requested when a visitor shows interest in the card.
    ========================================================================== */
-function runTextScramble(element, duration = 850) {
-  if (!element || isReducedMotion) return;
-  const targetText = element.dataset.scrambleText || element.textContent.trim();
-  element.dataset.scrambleText = targetText;
-  const glyphs = "01_<>{}/*[]~+=XYZ#@!&";
-  const startTime = performance.now();
+function initCardPreviews() {
+  if (isReducedMotion || navigator.connection?.saveData) return;
 
-  function tick(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const resolvedChars = Math.floor(progress * targetText.length);
-
-    let result = "";
-    for (let i = 0; i < targetText.length; i++) {
-      const char = targetText[i];
-      if (char === " " || char === "\n") {
-        result += char;
-      } else if (i < resolvedChars) {
-        result += char;
-      } else {
-        result += glyphs[Math.floor(Math.random() * glyphs.length)];
-      }
+  function play(media) {
+    let video = media.querySelector("video");
+    if (!video) {
+      video = document.createElement("video");
+      video.src = media.dataset.preview;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.tabIndex = -1;
+      video.setAttribute("aria-hidden", "true");
+      video.addEventListener("playing", () => {
+        media.classList.add("is-playing");
+      });
+      media.append(video);
     }
-    element.textContent = result;
-
-    if (progress < 1) {
-      requestAnimationFrame(tick);
-    } else {
-      element.textContent = targetText;
-    }
+    video.play().catch(() => {
+      // Playback was interrupted or blocked: the poster stays visible
+    });
   }
 
-  requestAnimationFrame(tick);
-}
+  function stop(media) {
+    const video = media.querySelector("video");
+    if (!video) return;
+    media.classList.remove("is-playing");
+    video.pause();
+    video.currentTime = 0;
+  }
 
-const heroSubtitle = document.querySelector("#hero-title span");
-const coreIndexEl = document.querySelector(".core-index");
+  const previews = document.querySelectorAll(".card-media[data-preview]");
 
-if (heroSubtitle) {
-  setTimeout(() => runTextScramble(heroSubtitle, 900), 300);
+  if (window.matchMedia("(hover: hover)").matches) {
+    previews.forEach((media) => {
+      const card = media.closest("article");
+      card.addEventListener("mouseenter", () => play(media));
+      card.addEventListener("mouseleave", () => stop(media));
+      card.addEventListener("focusin", () => play(media));
+      card.addEventListener("focusout", () => stop(media));
+    });
+  } else if ("IntersectionObserver" in window) {
+    // Touch screens: play the card that is centered in the viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) play(entry.target);
+          else stop(entry.target);
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    previews.forEach((media) => observer.observe(media));
+  }
 }
-if (coreIndexEl) {
-  setTimeout(() => runTextScramble(coreIndexEl, 750), 500);
-  coreIndexEl.addEventListener("mouseenter", () => runTextScramble(coreIndexEl, 600));
+initCardPreviews();
+
+/* ==========================================================================
+   Screen Viewer — Scroll-snap track with thumbnails
+   ========================================================================== */
+function initViewers() {
+  document.querySelectorAll("[data-viewer]").forEach((viewer) => {
+    const track = viewer.querySelector(".viewer-track");
+    const slides = [...track.querySelectorAll(".viewer-slide")];
+    const thumbs = [...viewer.querySelectorAll(".viewer-thumbs button, .notebook button")];
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => {
+        track.scrollTo({
+          left: slides[index].offsetLeft,
+          behavior: isReducedMotion ? "auto" : "smooth",
+        });
+      });
+    });
+
+    let ticking = false;
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const current = Math.round(track.scrollLeft / track.clientWidth);
+          thumbs.forEach((thumb, index) => {
+            thumb.setAttribute("aria-pressed", String(index === current));
+          });
+          slides.forEach((slide, index) => {
+            if (index !== current) slide.querySelector("video")?.pause();
+          });
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+  });
 }
+initViewers();
 
 /* ==========================================================================
    13. Developer Console Signature Banner
    ========================================================================== */
 console.log(
   "%c CD STUDIO %c Software Design & Development %c Pucallpa, PE ",
-  "background: #1d4ed8; color: #ffffff; font-weight: bold; padding: 4px 8px; border-radius: 4px 0 0 4px;",
-  "background: #0f172a; color: #38bdf8; padding: 4px 8px; border: 1px solid #1d4ed8;",
-  "background: #334155; color: #ffffff; padding: 4px 8px; border-radius: 0 4px 4px 0;",
+  "background: #067a4b; color: #ffffff; font-weight: bold; padding: 4px 8px; border-radius: 4px 0 0 4px;",
+  "background: #d3f2e1; color: #0c2b20; padding: 4px 8px;",
+  "background: #0c2b20; color: #ffffff; padding: 4px 8px; border-radius: 0 4px 4px 0;",
 );
 console.log(
   "%cPresiona Ctrl+K para abrir la paleta de comandos, o escribe 'startMatrixRain()' en la consola.",
