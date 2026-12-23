@@ -66,27 +66,35 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareSourceCode",
+        "@type": "SoftwareApplication",
         "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/sistema-desayunos.html#software",
-        "name": "SistemaDesayunos",
+        "name": "Pedidos e inventario",
         "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/sistema-desayunos.html",
-        "description": "Aplicación web para gestionar productos, clientes, pedidos, inventario y reportes de un negocio familiar de desayunos.",
-        "codeRepository": "https://github.com/ChristianDariva17/SistemaDesayunos",
-        "programmingLanguage": ["PHP", "JavaScript"],
-        "runtimePlatform": "Laravel 12",
+        "description": "Sistema web de productos, clientes, pedidos, inventario y reportes para negocios de comida.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
         "inLanguage": "es-PE",
         "author": {
           "@type": "Person",
+          "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/#person",
           "name": "Christian Dariva",
           "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/"
         }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Gochi+Hand&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="../assets/fonts/gabarito.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/figtree.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>
@@ -238,28 +246,31 @@
         </section>
 
         <section class="case-section" aria-labelledby="technical-title">
-          <h2 id="technical-title">Cómo está construido</h2>
+          <h2 id="technical-title">Para tu equipo técnico</h2>
           <div>
-            <ul class="case-list">
-              <li>
-                Laravel concentra la aplicación web y la organización del
-                dominio.
-              </li>
-              <li>
-                Blade se utiliza para renderizar la interfaz y Vite administra
-                los assets frontend.
-              </li>
-              <li>
-                El proyecto incluye migraciones, tests y configuración de
-                análisis estático en el repositorio.
-              </li>
-            </ul>
-            <p class="case-note">
-              Desarrollé esta aplicación durante el cuarto ciclo de mis
-              estudios. No tiene demo pública: escríbeme y la vemos juntos. El
-              código y las instrucciones de instalación están en el repositorio
-              público.
-            </p>
+            <details class="tech">
+              <summary>Ver cómo está construido</summary>
+              <ul class="case-list">
+                <li>
+                  Laravel concentra la aplicación web y la organización del
+                  dominio.
+                </li>
+                <li>
+                  Blade se utiliza para renderizar la interfaz y Vite administra
+                  los assets frontend.
+                </li>
+                <li>
+                  El proyecto incluye migraciones, tests y configuración de
+                  análisis estático en el repositorio.
+                </li>
+              </ul>
+              <p class="case-note">
+                Desarrollé esta aplicación durante el cuarto ciclo de mis
+                estudios. No tiene demo pública: escríbeme y la vemos juntos. El
+                código y las instrucciones de instalación están en el
+                repositorio público.
+              </p>
+            </details>
           </div>
         </section>
 

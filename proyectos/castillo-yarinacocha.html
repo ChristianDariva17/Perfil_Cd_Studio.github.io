@@ -67,38 +67,34 @@
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/castillo-yarinacocha.html#work",
-        "name": "Castillo Yarinacocha",
+        "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/castillo-yarinacocha.html#software",
+        "name": "Hotel Core",
         "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/castillo-yarinacocha.html",
-        "sameAs": [
-          "https://admin.grupodariva.cloud/",
-          "https://cliente.grupodariva.cloud/"
-        ],
-        "description": "Sistema integral de gestión hotelera y operaciones turísticas en producción activa.",
-        "keywords": [
-          "Castillo Yarinacocha",
-          "PMS hotelero",
-          "ERP turístico",
-          "Node.js",
-          "TypeScript",
-          "PostgreSQL",
-          "Redis",
-          "WebSockets",
-          "Docker"
-        ],
+        "description": "Sistema para hoteles y complejos turísticos: reservas, habitaciones, cocina, caja, entradas con QR y asistencia.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
         "inLanguage": "es-PE",
         "author": {
           "@type": "Person",
+          "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/#person",
           "name": "Christian Dariva",
           "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/"
         }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Gochi+Hand&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="../assets/fonts/gabarito.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/figtree.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>
@@ -176,10 +172,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>Panel Operativo Centralizado.</strong> Resumen del
-                    estado compartido: ocupación general (8%), 35 habitaciones
-                    disponibles, flujo de caja del día, pulso de operación y
-                    capacidad de espacios comunes (piscinas).
+                    <strong>Recepción.</strong> La ocupación, los ingresos del
+                    día y las próximas llegadas en una sola pantalla.
                   </figcaption>
                 </figure>
                 <figure class="viewer-slide">
@@ -191,10 +185,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>Inventario &amp; Tarifas de Habitaciones.</strong>
-                    38 habitaciones y 5 categorías con estados en vivo (Ocupada,
-                    Disponible, Limpieza, Mantenimiento), tarifas base por noche
-                    y conmutador entre vista lista y mapa de piso.
+                    <strong>Habitaciones.</strong> El estado, la capacidad y la
+                    tarifa de cada habitación, en lista o en mapa por piso.
                   </figcaption>
                 </figure>
                 <figure class="viewer-slide">
@@ -206,10 +198,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>KDS Cocina, Bar &amp; Pedidos QR.</strong> Pipeline
-                    Kanban en tiempo real con 4 etapas (Recibido, Confirmado, En
-                    preparación, Listo), SLA de despacho por estación y
-                    detección inmediata de demoras (+15 min).
+                    <strong>Cocina.</strong> Cada pedido avanza por etapas y el
+                    sistema avisa cuando uno se demora.
                   </figcaption>
                 </figure>
                 <figure class="viewer-slide">
@@ -221,10 +211,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>Control de Caja &amp; Turnos.</strong> Auditoría
-                    operativa estricta con política de arqueo ciego obligatorio,
-                    tope de seguridad de S/&nbsp;2,000 en gaveta física y cierre
-                    fiscal diario con corte Z térmico de 80mm.
+                    <strong>Caja.</strong> Apertura, movimientos y cierre de
+                    cada turno.
                   </figcaption>
                 </figure>
                 <figure class="viewer-slide">
@@ -236,10 +224,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>Reservas &amp; Estadías de Huéspedes.</strong>
-                    Trazabilidad de ciclo de reserva con identificadores UUID,
-                    estados de pago y confirmación, y registro de clientes
-                    presentes con liquidación de estadías.
+                    <strong>Reservas.</strong> Fechas, total y estado de cada
+                    reserva.
                   </figcaption>
                 </figure>
                 <figure class="viewer-slide">
@@ -251,9 +237,8 @@
                     decoding="async"
                   />
                   <figcaption>
-                    <strong>admin.grupodariva.cloud.</strong> Acceso
-                    administrativo autenticado para gestión de reservas, KDS de
-                    cocina, arqueos de caja y control de accesos.
+                    <strong>Ingreso.</strong> Cada persona entra con su cuenta y
+                    ve solo lo que le corresponde.
                   </figcaption>
                 </figure>
               </section>
@@ -431,42 +416,47 @@
         </section>
 
         <section class="case-section" aria-labelledby="technical-title">
-          <h2 id="technical-title">Cómo está construido</h2>
+          <h2 id="technical-title">Para tu equipo técnico</h2>
           <div>
-            <ul class="case-list">
-              <li>
-                <strong>Backend en Node.js y TypeScript:</strong> Modularizado
-                con validación estricta de DTOs, esquemas OpenAPI y 107 permisos
-                granulares distribuidos en 10 roles de usuario.
-              </li>
-              <li>
-                <strong>Persistencia y Migraciones Seguras:</strong>
-                PostgreSQL administrado con Drizzle ORM y centinelas de esquema
-                (<code>schema_sentinels</code>) que bloquean el tráfico si las
-                migraciones no están sincronizadas.
-              </li>
-              <li>
-                <strong>Redis Distribuido con TLS:</strong> Broker de pub/sub
-                para eventos de comandas y estado de habitaciones en tiempo
-                real, además de limitador de tasa de peticiones (rate limiting).
-              </li>
-              <li>
-                <strong>Infraestructura en Docker Compose:</strong>
-                Contenedores para base de datos, Redis, API, Setup idempotente y
-                dos frontends con proxy inverso Nginx.
-              </li>
-              <li>
-                <strong>Copias de Seguridad y Resiliencia:</strong>
-                Procedimientos automatizados de respaldo de base de datos
-                encriptados con <code>age</code>, auditorías de integridad y
-                métricas Prometheus (<code>/api/metrics</code>).
-              </li>
-            </ul>
-            <p class="case-note">
-              El sistema cuenta con suites de pruebas unitarias, de integración
-              y smoke tests automatizados con Playwright para garantizar la
-              estabilidad de las operaciones cotidianas del complejo.
-            </p>
+            <details class="tech">
+              <summary>Ver cómo está construido</summary>
+              <ul class="case-list">
+                <li>
+                  <strong>Backend en Node.js y TypeScript:</strong> Modularizado
+                  con validación estricta de DTOs, esquemas OpenAPI y 107
+                  permisos granulares distribuidos en 10 roles de usuario.
+                </li>
+                <li>
+                  <strong>Persistencia y Migraciones Seguras:</strong>
+                  PostgreSQL administrado con Drizzle ORM y centinelas de
+                  esquema (<code>schema_sentinels</code>) que bloquean el
+                  tráfico si las migraciones no están sincronizadas.
+                </li>
+                <li>
+                  <strong>Redis Distribuido con TLS:</strong> Broker de pub/sub
+                  para eventos de comandas y estado de habitaciones en tiempo
+                  real, además de limitador de tasa de peticiones (rate
+                  limiting).
+                </li>
+                <li>
+                  <strong>Infraestructura en Docker Compose:</strong>
+                  Contenedores para base de datos, Redis, API, Setup idempotente
+                  y dos frontends con proxy inverso Nginx.
+                </li>
+                <li>
+                  <strong>Copias de Seguridad y Resiliencia:</strong>
+                  Procedimientos automatizados de respaldo de base de datos
+                  encriptados con <code>age</code>, auditorías de integridad y
+                  métricas Prometheus (<code>/api/metrics</code>).
+                </li>
+              </ul>
+              <p class="case-note">
+                El sistema cuenta con suites de pruebas unitarias, de
+                integración y smoke tests automatizados con Playwright para
+                garantizar la estabilidad de las operaciones cotidianas del
+                complejo.
+              </p>
+            </details>
             <p class="case-source-note">
               Software empresarial en operación en Yarinacocha, Pucallpa. El
               código fuente es de propiedad comercial y confidencial; los

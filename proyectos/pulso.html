@@ -66,26 +66,59 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/pulso.html#work",
-        "name": "Landing Pulso",
+        "@type": "SoftwareApplication",
+        "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/pulso.html#software",
+        "name": "Pulso",
         "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/proyectos/pulso.html",
-        "sameAs": "https://landing-pulso.vercel.app/",
-        "description": "Landing de producto que presenta el flujo de avisos de Pulso para un negocio y su equipo autorizado.",
-        "keywords": ["Pulso", "landing de producto", "UX", "notificaciones"],
+        "description": "Aplicación que comparte con todo el equipo los avisos de Yape que recibe el celular del negocio.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android",
         "inLanguage": "es-PE",
         "author": {
           "@type": "Person",
+          "@id": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/#person",
           "name": "Christian Dariva",
           "url": "https://christiandariva17.github.io/Perfil_Cd_Studio.github.io/"
-        }
+        },
+        "sameAs": "https://landing-pulso.vercel.app/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "PEN",
+            "url": "https://landing-pulso.vercel.app/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter, por mes",
+            "price": "29.90",
+            "priceCurrency": "PEN",
+            "url": "https://landing-pulso.vercel.app/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Business, por mes",
+            "price": "49.90",
+            "priceCurrency": "PEN",
+            "url": "https://landing-pulso.vercel.app/"
+          }
+        ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Gochi+Hand&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="../assets/fonts/gabarito.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/figtree.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>

@@ -112,22 +112,20 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Gochi+Hand&display=swap"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      href="assets/fonts/gabarito.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <noscript
-      ><link
-        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=Gochi+Hand&display=swap"
-        rel="stylesheet"
-    /></noscript>
+    <link
+      rel="preload"
+      href="assets/fonts/figtree.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -228,50 +226,92 @@
             aria-label="Pantallas de los productos"
           >
             <figure class="viewer-slide">
-              <img
-                fetchpriority="high"
-                src="assets/projects/castillo-yarinacocha/pms-habitaciones-rack.webp"
-                alt="Habitaciones de Hotel Core con su estado y tarifa"
-                width="1024"
-                height="502"
-                decoding="async"
-              />
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="
+                    assets/projects/castillo-yarinacocha/pms-habitaciones-rack-movil.webp
+                  "
+                  width="414"
+                  height="355" />
+                <img
+                  fetchpriority="high"
+                  src="assets/projects/castillo-yarinacocha/pms-habitaciones-rack.webp"
+                  alt="Habitaciones de Hotel Core con su estado y tarifa"
+                  width="1024"
+                  height="502"
+                  decoding="async"
+              /></picture>
             </figure>
             <figure class="viewer-slide">
-              <img
-                src="assets/projects/castillo-yarinacocha/pms-reservas-huespedes.webp"
-                alt="Reservas de Hotel Core con huésped, fechas y estado de pago"
-                width="1024"
-                height="502"
-                decoding="async"
-              />
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="
+                    assets/projects/castillo-yarinacocha/pms-reservas-huespedes-movil.webp
+                  "
+                  width="410"
+                  height="351" />
+                <img
+                  src="assets/projects/castillo-yarinacocha/pms-reservas-huespedes.webp"
+                  alt="Reservas de Hotel Core con huésped, fechas y estado de pago"
+                  width="1024"
+                  height="502"
+                  fetchpriority="low"
+                  decoding="async"
+              /></picture>
             </figure>
             <figure class="viewer-slide">
-              <img
-                src="assets/projects/castillo-yarinacocha/pms-kds-cocina.webp"
-                alt="Pedidos de cocina en Hotel Core, ordenados por etapa"
-                width="1024"
-                height="502"
-                decoding="async"
-              />
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="
+                    assets/projects/castillo-yarinacocha/pms-kds-cocina-movil.webp
+                  "
+                  width="410"
+                  height="351" />
+                <img
+                  src="assets/projects/castillo-yarinacocha/pms-kds-cocina.webp"
+                  alt="Pedidos de cocina en Hotel Core, ordenados por etapa"
+                  width="1024"
+                  height="502"
+                  fetchpriority="low"
+                  decoding="async"
+              /></picture>
             </figure>
             <figure class="viewer-slide">
-              <img
-                src="assets/projects/castillo-yarinacocha/pms-caja-turnos.webp"
-                alt="Control de caja por turno en Hotel Core"
-                width="1024"
-                height="500"
-                decoding="async"
-              />
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="
+                    assets/projects/castillo-yarinacocha/pms-caja-turnos-movil.webp
+                  "
+                  width="410"
+                  height="351" />
+                <img
+                  src="assets/projects/castillo-yarinacocha/pms-caja-turnos.webp"
+                  alt="Control de caja por turno en Hotel Core"
+                  width="1024"
+                  height="500"
+                  fetchpriority="low"
+                  decoding="async"
+              /></picture>
             </figure>
             <figure class="viewer-slide">
-              <img
-                src="assets/projects/pulso/poster.webp"
-                alt="Pulso, la app que avisa a todo el equipo cuando entra un Yape"
-                width="960"
-                height="600"
-                decoding="async"
-              />
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="assets/projects/pulso/poster-movil.webp"
+                  width="430"
+                  height="369" />
+                <img
+                  src="assets/projects/pulso/poster.webp"
+                  alt="Pulso, la app que avisa a todo el equipo cuando entra un Yape"
+                  width="960"
+                  height="600"
+                  fetchpriority="low"
+                  decoding="async"
+              /></picture>
             </figure>
           </section>
         </div>
@@ -313,14 +353,22 @@
               habitaciones.
             </p>
           </div>
-          <img
-            src="assets/projects/castillo-yarinacocha/pms-dashboard.webp"
-            alt="Panel de recepción de Hotel Core con ocupación, ingresos y llegadas"
-            width="1024"
-            height="504"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture
+            ><source
+              media="(max-width: 600px)"
+              srcset="
+                assets/projects/castillo-yarinacocha/pms-dashboard-movil.webp
+              "
+              width="542"
+              height="276" />
+            <img
+              src="assets/projects/castillo-yarinacocha/pms-dashboard.webp"
+              alt="Panel de recepción de Hotel Core con ocupación, ingresos y llegadas"
+              width="1024"
+              height="504"
+              loading="lazy"
+              decoding="async"
+          /></picture>
         </article>
 
         <div class="product-grid">

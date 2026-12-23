@@ -1226,6 +1226,47 @@ function initViewers() {
 initViewers();
 
 /* ==========================================================================
+   WhatsApp Bar (small screens)
+   ========================================================================== */
+function initWhatsAppBar() {
+  const source =
+    document.querySelector('.hero .actions a[href*="wa.me"], .case-actions a[href*="wa.me"]') ||
+    document.querySelector(".nav-contact");
+  const start = document.querySelector(".hero .actions, .case-actions");
+  if (!source || !start) return;
+
+  const bar = document.createElement("a");
+  bar.className = "button button-primary wa-bar";
+  bar.href = source.href;
+  bar.target = "_blank";
+  bar.rel = "noopener noreferrer";
+  bar.textContent = "Escribir por WhatsApp";
+  document.querySelector("main").after(bar);
+
+  // Hidden while the page already shows its own contact buttons
+  const ends = [...document.querySelectorAll("#contacto, .case-cta, .site-footer")];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const isPastStart = start.getBoundingClientRect().bottom < 0;
+    const isEndVisible = ends.some((element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return top < window.innerHeight && bottom > 0;
+    });
+    bar.classList.toggle("is-visible", isPastStart && !isEndVisible);
+  };
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  update();
+}
+initWhatsAppBar();
+
+/* ==========================================================================
    13. Developer Console Signature Banner
    ========================================================================== */
 console.log(
