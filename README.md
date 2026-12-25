@@ -40,6 +40,7 @@ CD STUDIO combina la rigurosidad técnica de sistemas empresariales con una expe
 | **05** | **Arma tu pedido**       | Pedidos en línea y panel de cocina  | Node.js, SQLite, JavaScript                                         | En línea ([armatupedido.grupodariva.cloud](https://armatupedido.grupodariva.cloud/))     |
 | **06** | **Wolfi**                | Tarjetas de fidelidad multinegocio  | Next.js, TypeScript, PostgreSQL, Google Wallet                      | En línea ([wolfi.grupodariva.cloud](https://wolfi.grupodariva.cloud/))                   |
 | **07** | **Tienda 3D**            | Tienda interactiva en 3D            | Three.js, Node.js, SQLite                                           | En línea ([tienda.grupodariva.cloud](https://tienda.grupodariva.cloud/))                 |
+| **08** | **Sollertia**            | Gestión de colegios y academias     | Angular, NestJS, PostgreSQL                                         | Demo en línea ([sollertia.grupodariva.cloud](https://sollertia.grupodariva.cloud/))      |
 
 ### Laboratorio Creativo & Gráficos 3D
 

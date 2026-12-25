@@ -253,6 +253,13 @@ const PALETTE_COMMANDS = [
     action: () => navigateToProject("tienda-3d.html"),
   },
   {
+    id: "proj-sollertia",
+    label: "Sollertia",
+    meta: "Sistemas",
+    badge: "PRODUCTO",
+    action: () => navigateToProject("sollertia.html"),
+  },
+  {
     id: "proj-flores",
     label: "Laboratorio: Flores Amarillas (3D WebGL)",
     meta: "Laboratorio 3D",
@@ -800,6 +807,10 @@ function executeCliCommand(rawCmd) {
       );
       printCliLine(
         "  [07] <strong>Tienda 3D</strong> — Tienda de ropa para recorrer en el navegador",
+        "cli-line",
+      );
+      printCliLine(
+        "  [08] <strong>Sollertia</strong> — Admisión, notas y pensiones para colegios",
         "cli-line",
       );
       printCliLine(

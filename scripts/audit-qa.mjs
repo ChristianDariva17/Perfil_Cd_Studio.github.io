@@ -60,6 +60,7 @@ const pages = [
   { name: "Arma tu pedido", path: "/proyectos/arma-tu-pedido.html" },
   { name: "Wolfi", path: "/proyectos/wolfi.html" },
   { name: "Tienda 3D", path: "/proyectos/tienda-3d.html" },
+  { name: "Sollertia", path: "/proyectos/sollertia.html" },
   { name: "Canales Abiertos", path: "/proyectos/canales-abiertos.html" },
   { name: "Ucayali Decide", path: "/proyectos/ucayali-decide.html" },
   { name: "Landing Pulso", path: "/proyectos/pulso.html" },
