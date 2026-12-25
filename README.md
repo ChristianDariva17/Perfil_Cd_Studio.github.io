@@ -37,7 +37,9 @@ CD STUDIO combina la rigurosidad técnica de sistemas empresariales con una expe
 | **02** | **Canales Abiertos**     | Streaming & Multimedia Pública      | JavaScript ES6+, hls.js, M3U, GitHub Pages                          | Demo en vivo ([canales-abiertos](https://christiandariva17.github.io/canales-abiertos/)) |
 | **03** | **Landing Pulso**        | Producto Digital & Conversión       | UX/UI, JavaScript, Vercel                                           | Demo en vivo ([landing-pulso](https://landing-pulso.vercel.app/))                        |
 | **04** | **Ucayali Decide 2026**  | Plataforma Cívica de Datos Abiertos | JavaScript nativo, APIs públicas del JNE                            | Demo en vivo ([ucayali-voto-2026](https://ucayali-voto-2026.vercel.app/))                |
-| **05** | **SistemaDesayunos**     | Gestión Comercial & Operaciones     | Laravel 12, PHP, MySQL, Blade, Vite                                 | Repositorio auditado ([GitHub](https://github.com/ChristianDariva17/SistemaDesayunos))   |
+| **05** | **Arma tu pedido**       | Pedidos en línea y panel de cocina  | Node.js, SQLite, JavaScript                                         | En línea ([armatupedido.grupodariva.cloud](https://armatupedido.grupodariva.cloud/))     |
+| **06** | **Wolfi**                | Tarjetas de fidelidad multinegocio  | Next.js, TypeScript, PostgreSQL, Google Wallet                      | En línea ([wolfi.grupodariva.cloud](https://wolfi.grupodariva.cloud/))                   |
+| **07** | **Tienda 3D**            | Tienda interactiva en 3D            | Three.js, Node.js, SQLite                                           | En línea ([tienda.grupodariva.cloud](https://tienda.grupodariva.cloud/))                 |
 
 ### Laboratorio Creativo & Gráficos 3D
 

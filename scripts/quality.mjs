@@ -5,7 +5,9 @@ const root = process.cwd();
 const pages = [
   "index.html",
   "proyectos/castillo-yarinacocha.html",
-  "proyectos/sistema-desayunos.html",
+  "proyectos/arma-tu-pedido.html",
+  "proyectos/wolfi.html",
+  "proyectos/tienda-3d.html",
   "proyectos/canales-abiertos.html",
   "proyectos/ucayali-decide.html",
   "proyectos/pulso.html",
@@ -94,7 +96,9 @@ const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const expectedUrls = [
   siteUrl,
   `${siteUrl}proyectos/castillo-yarinacocha.html`,
-  `${siteUrl}proyectos/sistema-desayunos.html`,
+  `${siteUrl}proyectos/arma-tu-pedido.html`,
+  `${siteUrl}proyectos/wolfi.html`,
+  `${siteUrl}proyectos/tienda-3d.html`,
   `${siteUrl}proyectos/canales-abiertos.html`,
   `${siteUrl}proyectos/ucayali-decide.html`,
   `${siteUrl}proyectos/pulso.html`,

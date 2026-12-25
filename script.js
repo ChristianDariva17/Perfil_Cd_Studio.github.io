@@ -232,11 +232,25 @@ const PALETTE_COMMANDS = [
     action: () => navigateToProject("ucayali-decide.html"),
   },
   {
-    id: "proj-desayunos",
-    label: "Pedidos e inventario (SistemaDesayunos)",
+    id: "proj-arma-tu-pedido",
+    label: "Arma tu pedido",
     meta: "Sistemas",
     badge: "PRODUCTO",
-    action: () => navigateToProject("sistema-desayunos.html"),
+    action: () => navigateToProject("arma-tu-pedido.html"),
+  },
+  {
+    id: "proj-wolfi",
+    label: "Wolfi",
+    meta: "Sistemas",
+    badge: "PRODUCTO",
+    action: () => navigateToProject("wolfi.html"),
+  },
+  {
+    id: "proj-tienda-3d",
+    label: "Tienda 3D",
+    meta: "Sistemas",
+    badge: "PRODUCTO",
+    action: () => navigateToProject("tienda-3d.html"),
   },
   {
     id: "proj-flores",
@@ -777,7 +791,15 @@ function executeCliCommand(rawCmd) {
         "cli-line",
       );
       printCliLine(
-        "  [05] <strong>SistemaDesayunos</strong> — Gestión comercial integral en Laravel / PHP",
+        "  [05] <strong>Arma tu pedido</strong> — Pedidos en línea y panel para negocios de comida",
+        "cli-line",
+      );
+      printCliLine(
+        "  [06] <strong>Wolfi</strong> — Tarjeta de sellos digital para negocios",
+        "cli-line",
+      );
+      printCliLine(
+        "  [07] <strong>Tienda 3D</strong> — Tienda de ropa para recorrer en el navegador",
         "cli-line",
       );
       printCliLine(

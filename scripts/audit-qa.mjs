@@ -57,7 +57,9 @@ console.log(`Test server running at http://localhost:${port}`);
 const pages = [
   { name: "Home", path: "/index.html" },
   { name: "Castillo Yarinacocha", path: "/proyectos/castillo-yarinacocha.html" },
-  { name: "Sistema Desayunos", path: "/proyectos/sistema-desayunos.html" },
+  { name: "Arma tu pedido", path: "/proyectos/arma-tu-pedido.html" },
+  { name: "Wolfi", path: "/proyectos/wolfi.html" },
+  { name: "Tienda 3D", path: "/proyectos/tienda-3d.html" },
   { name: "Canales Abiertos", path: "/proyectos/canales-abiertos.html" },
   { name: "Ucayali Decide", path: "/proyectos/ucayali-decide.html" },
   { name: "Landing Pulso", path: "/proyectos/pulso.html" },

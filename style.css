@@ -599,23 +599,8 @@ picture > source {
 .card-media.is-playing video {
   opacity: 1;
 }
-.product-grid :is(.card-media, .module-cover) {
+.product-grid .card-media {
   border-radius: var(--radius-media) var(--radius-media) 0 0;
-}
-.module-cover {
-  container-type: size;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  aspect-ratio: 16 / 10;
-  padding-left: 7%;
-  border-radius: var(--radius-media);
-  background: var(--surface-deep);
-  color: var(--on-dark);
-}
-.module-cover span {
-  font: 800 20cqh/1.08 var(--font-display);
-  letter-spacing: -0.03em;
 }
 
 /* ==========================================================================
